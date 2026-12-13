@@ -1,0 +1,21 @@
+
+<!DOCTYPE html>
+<html>
+    <head>
+    <!-- Template HTML de l’exercice : les noms name doivent correspondre à request.form dans app.py. (TP7, slide 44-46) -->
+    </head>
+    <body>
+        <h1>Result:</h1>
+        <table border=1>
+            <!-- Jinja2 répète une ligne HTML pour chaque enregistrement reçu de Flask. -->
+            {% for row in data %}
+            <tr>
+                <td>{{ row[0] }}</td>
+                <td>{{ row[1] }}</td>
+                <td>{{ row[2] }}</td>
+                <td>{{ row[3] }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </body>
+</html>

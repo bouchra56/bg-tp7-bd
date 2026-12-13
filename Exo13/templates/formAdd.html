@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Formulaire</title>
+</head>
+<body>
+
+    <!-- Le formulaire envoie les champs vers la route Flask indiquée avec la méthode POST -->
+    <form action="/addPerson" method="POST">
+
+        Nom:
+        <input type="text" name="valNom" id="form_nom">
+        <br><br>
+
+        Prénom:
+        <input type="text" name="valPrenom" id="form_prenom">
+        <br><br>
+
+        Points:
+        <input type="number" name="valPoints" id="form_points">
+        <br><br>
+
+        <!-- Le bouton submit envoie les valeurs saisies au serveur -->
+        <input type="submit" value="Insérer">
+
+    </form>
+
+</body>
+</html>

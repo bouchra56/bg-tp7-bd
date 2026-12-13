@@ -1,0 +1,23 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <!-- Template HTML de l’exercice : les noms name doivent correspondre à request.form dans app.py. (TP7, slide 40-42) -->
+    <title>Formulaire</title>
+</head>
+<body>
+
+    <!-- Le formulaire transmet les champs à la route Flask avec POST. -->
+    <form action="/deletePerson" method="POST">
+
+        id:
+        <input type="number" name="valId" id="form_id">
+        <br><br>
+
+        <!-- Le clic envoie le formulaire au serveur. -->
+        <input type="submit" value="Supprimer">
+
+    </form>
+
+</body>
+</html>

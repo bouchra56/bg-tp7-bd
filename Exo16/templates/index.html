@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mini-App</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div id="table_container">
+
+    <table>
+        <thead>
+            <tr>
+                <th>N°</th>
+                <th>Nom</th>
+                <th>Prénom</th>
+                <th>Points</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for person in persons %}
+            <tr>
+                <td>{{ person.id }}</td>
+                <td>{{ person.nom }}</td>
+                <td>{{ person.prenom }}</td>
+                <td>{{ person.points }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div id="container_summary">
+        <p>{{ lignes }} ligne(s)</p>
+        <p>Total point(s) = {{ points }}</p>
+    </div>
+
+    <div id="container_btn">
+
+        <form action="/dataJson">
+            <input type="submit" class="btn-consol" value="Console Tableau">
+        </form>
+
+        <form action="/formDelete">
+            <input type="submit" class="btn-del" value="Supprimer">
+        </form>
+
+        <form action="/formUpdate">
+            <input type="submit" class="btn-modifier" value="Modifier">
+        </form>
+
+        <form action="/formAdd">
+            <input type="submit" class="btn-add" value="Ajouter">
+        </form>
+
+    </div>
+
+</div>
+</body>
+</html>
