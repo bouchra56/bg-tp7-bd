@@ -1,29 +1,44 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
 <head>
-    <title>Formulaire</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>document</title>
+    <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
 
-    <!-- Le formulaire envoie les champs vers la route Flask indiquée avec la méthode POST -->
-    <form action="/addPerson" method="POST">
+    <div class="boite">
 
-        Nom:
-        <input type="text" name="Nom" id="form_nom">
-        <br><br>
+         
+        <!-- Les donnees sont envoyees au serveur avec POST( slides 107-108) -->
+        <form action="/addPerson" method="POST" id="main_form">
 
-        Prénom:
-        <input type="text" name="Prenom" id="form_prenom">
-        <br><br>
+             
+            <p class="form_group">
+                <label class="form_label">Nom:</label>
+                <input type="text" id="form_nom" name="valNom" class="form_field" required>
+            </p>
 
-        Points:
-        <input type="number" name="Points" id="form_points">
-        <br><br>
+            <p class="form_group">
+                <label class="form_label">Prénom:</label>
+                <input type="text" id="form_prenom" name="valPrenom" class="form_field" required>
+            </p>
 
-        <!-- Le bouton submit envoie les valeurs saisies au serveur -->
-        <input type="submit" value="Insérer">
+            <p class="form_group">
+                <label class="form_label">Points:</label>
+                <input type="number" id="form_points" name="valPoints" class="form_field" required>
+            </p>
+        </form>
 
-    </form>
+        <div class="boutons">
+            <input type="submit" form="main_form" class="btn-bleu" value="Ajouter">
+            <form action="/" method="GET">
+            <input type="submit" class="btn-bleu" value="Annuler">
+        </form>
+        </div>
+
+    </div>
 
 </body>
 </html>

@@ -1,51 +1,53 @@
+# Importation des outils Flask ( slide 97)
 from flask import Flask, render_template, request, redirect
 
-# importe le module json (vu dans le slide 33)
+# Module json pour l'affichage des donnees 
 import json
 
-#connecteur flask-mySQL (Cours, slides 94 et 98)
+# Step1
+# Importation du connecteur Flask-MySQL ( slide 98)
 from flaskext.mysql import MySQL
 
-#creation de l’app web flask (vu dans le slide 97)
+# Creation du serveur web Flask ( slide 97)
 app = Flask(__name__)
 
-# creation de l’objet connecteur mySQL(vu dans le slide 99)
+# Step2
+# Instance du connecteur MySQL ( slide 99)
 mysql = MySQL()
 
-# parametre de connexion mySQL (vu dans le slide 102)
+# Step4
+# Configuration  ( slides 101-102)
 app.config['MYSQL_DATABASE_USER'] = 'root'
-app.config['MYSQL_DATABASE_PASSWORD'] = ''
+app.config['MYSQL_DATABASE_PASSWORD'] = 'pass_root'
 app.config['MYSQL_DATABASE_PORT'] = 3306
 app.config['MYSQL_DATABASE_DB'] = 'db_persons'
 app.config['MYSQL_DATABASE_HOST'] = 'localhost'
 
-#initialisation du connecteur avec la configuration flask (vu dans le slide 100).
+# Step3
+# Initialisation du connecteur avec l'application ( slide 100)
 mysql.init_app(app)
 
 
-#fonction pour calculer le total des points (vu dans le slide 41)
+# Calcule la somme des points de toutes les personnes
 def calculerPoints(persons):
     total = 0
-    #ici en utilise la boucle for (vu dans le slide 38)
     for person in persons:
         total = total + person["points"]
     return total
 
 
+# Route d'accueil( slides 103-105)
 @app.route("/")
 def index():
 
-    #ouverture du connexion vers la base  (vu dans les slides 99-102)
-    conn = mysql.connect()  
-
-    # Creation du curseur(vu dans les slides 106-110)
+# Connexion a la base et creation du curseur ( slide 103)
+    conn = mysql.connect()
     cursor = conn.cursor()
 
-    #on execute une requete SQL(slide 103)
+# Execution de la requete SQL ( slide 103)
     cursor.execute("SELECT * FROM person")
+# Recuperation de toutes les lignes ( slide 103)
     result = cursor.fetchall()
-
-    
     persons = []
     for row in result:
         persons.append({
@@ -58,147 +60,120 @@ def index():
     lignes = len(persons)
     points = calculerPoints(persons)
 
-
-    #on ferme la connexion (slide 103)
+# Fermeture du curseur et de la connexion ( slide 103)
     cursor.close()
     conn.close()
 
-    #retourne le template avec ses variables (slides 113 et 126)
+# Envoi des donnees au template ( slide 103)
     return render_template(
         "index.html",
         persons=persons,
         lignes=lignes,
         points=points
     )
-
-
-# Route qui affiche le formulaire d'ajout (slide 113)
+# Affiche le formulaire d'ajout 
 @app.route("/formAdd")
 def formAdd():
     return render_template("formAdd.html")
-
-
-# Route qui reçoit les données en POST (slide 132)
+# Insertion d'une personne avec la methode POST (slides 108-110)
 @app.route("/addPerson", methods=["POST"])
-def addPerson():
-
-    nom = request.form["nom"]
-    prenom = request.form["prenom"]
-    points = int(request.form["points"])
-
-    #ouverture du connexion vers la base  (vu dans les slides 99-102)
-    conn = mysql.connect() 
-
-    # Creation du curseur(vu dans les slides 106-110)
+def doAddPerson():
+# Recuperation des donnees du formulaire ( slide 108)
+    nom = request.form["valNom"]
+    prenom = request.form["valPrenom"]
+    points = int(request.form["valPoints"])
+# Connexion a la base et creation du curseur ( slide 103)
+    conn = mysql.connect()
     cursor = conn.cursor()
-
-    #on execute une requete SQL(slide 103)
     cursor.execute("SELECT MAX(id) FROM person")
     max_ID = cursor.fetchall()[0][0]
     new_ID = max_ID + 1
 
-    # On execute une requete SQL
+# Execution de la requete SQL ( slide 103)
     cursor.execute(
         "INSERT INTO person VALUES (%s, %s, %s, %s)",
         (new_ID, nom, prenom, points)
     )
 
-    # commit()  (vu dans les slides 106-110)
+# Validation de la modification dans la base ( slide 108)
     conn.commit()
 
-    #on ferme la connexion (slide 103)
+# Fermeture du curseur et de la connexion ( slide 103)
     cursor.close()
     conn.close()
 
+# Redirection vers une autre route ( slide 108)
     return redirect("/")
-
-
-
+# Affiche le formulaire de mise a jour 
 @app.route("/formUpdate")
 def formUpdate():
     return render_template("formUpdate.html")
-
-
+# Mise a jour d'une personne, methode POST
 @app.route("/updatePerson", methods=["POST"])
 def doUpdatePerson():
-
-    id = request.form["id"]
-    nom = request.form["nom"]
-    prenom = request.form["prenom"]
-    points = int(request.form["points"])
-
-    #ouverture du connexion vers la base  (vu dans les slides 99-102)
+# Recuperation des donnees du formulaire ( slide 108)
+    id = request.form["valId"]
+    nom = request.form["valNom"]
+    prenom = request.form["valPrenom"]
+    points = int(request.form["valPoints"])
+# Connexion a la base et creation du curseur ( slide 103)
     conn = mysql.connect()
-
-    # Creation du curseur(vu dans les slides 106-110
     cursor = conn.cursor()
 
-
-    #on execute une requete SQL(slide 103)
+# Execution de la requete SQL ( slide 103)
     cursor.execute(
         "UPDATE person SET nom=%s, prenom=%s, points=%s WHERE id=%s",
         (nom, prenom, points, id)
     )
-
-
-    # commit()  (vu dans les slides 106-110)
+# Validation de la modification dans la base ( slide 108)
     conn.commit()
-
-    #on ferme la connexion (slide 103)
+# Fermeture du curseur et de la connexion ( slide 103)
     cursor.close()
     conn.close()
 
+# Redirection vers une autre route ( slide 108)
     return redirect("/")
-
-
+# Affiche le formulaire de suppression
 @app.route("/formDelete")
 def formDelete():
     return render_template("formDelete.html")
-
-
-
+# Suppression d'une personne, methode POST
 @app.route("/deletePerson", methods=["POST"])
 def deletePerson():
+# Recuperation des donnees du formulaire ( slide 108)
+    identifiant = int(request.form["valId"])
 
-    
-    identifiant = int(request.form["id"])
-
-    #ouverture du connexion vers la base  (vu dans les slides 99-102)
+# Connexion a la base et creation du curseur ( slide 103)
     conn = mysql.connect()
-
-    # Creation du curseur(vu dans les slides 106-110)
     cursor = conn.cursor()
-
-    #on execute une requete SQL(slide 103)
+# Execution de la requete SQL ( slide 103)
     cursor.execute(
         "DELETE FROM person WHERE id=%s",
         (identifiant,)
     )
-
-    # commit()  (vu dans les slides 106-110)
+# Validation de la modification dans la base ( slide 108)
     conn.commit()
 
-    #on ferme la connexion (slide 103)
+# Fermeture du curseur et de la connexion ( slide 103)
     cursor.close()
     conn.close()
 
+# Redirection vers une autre route ( slide 108)
     return redirect("/")
-
-
-# Route qui affiche les données en JSON (slide 33)
+# Affiche les donnees au format JSON 
 @app.route("/dataJson")
 def dataJson():
 
-    #ouverture du connexion vers la base  (vu dans les slides 99-102)
+# Connexion a la base et creation du curseur ( slide 103)
     conn = mysql.connect()
-
-    # Creation du curseur(vu dans les slides 106-110
     cursor = conn.cursor()
 
-    #on execute une requete SQL(slide 103)
+# Execution de la requete SQl(slide 103)
     cursor.execute("SELECT * FROM person")
+# Recuperation de toutes les lignes ( slide 103)
     result = cursor.fetchall()
 
+# Chaque ligne (tuple) est transformee en dictionnaire
     persons = []
     for row in result:
         persons.append({
@@ -208,22 +183,23 @@ def dataJson():
             "points": row[3]
         })
 
+# Regroupement des personnes, du nombre de lignes et du total
     donnees = {
         "data": persons,
         "lignes": len(persons),
         "points": calculerPoints(persons)
     }
 
-    #conversion du dictionnaire en JSON (vu dans le slide 33)
+# Conversion du dictionnaire en texte JSON
     contenu = json.dumps(donnees)
     print(contenu)
 
-    #on ferme la connexion (slide 103)
+# Fermeture du curseur et de la connexion ( slide 103)
     cursor.close()
     conn.close()
 
     return render_template("dataJson.html", contenu=contenu)
-
-
+# Lancement du serveur sur le port 5000 (cours slide 97 et TP7:slide 32)
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(port=5000, debug=True)
+    

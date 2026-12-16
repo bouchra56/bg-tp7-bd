@@ -1,12 +1,13 @@
 <!DOCTYPE html>
+<!-- Formulaire de mise a jour (TP7, slide 36) -->
 <html>
 <head>
-    <!-- Template HTML de l’exercice : les noms name doivent correspondre à request.form dans app.py. (TP7, slide 36-38) -->
     <title>Formulaire</title>
 </head>
 <body>
 
-    <!-- Le formulaire transmet les champs à la route Flask avec POST. -->
+
+    <!-- Les donnees sont envoyees au serveur avec POST (slides 107-108) -->
     <form action="/updatePerson" method="POST">
 
         id:
@@ -25,7 +26,6 @@
         <input type="number" name="valPoints" id="form_points">
         <br><br>
 
-        <!-- Le clic envoie le formulaire au serveur. -->
         <input type="submit" value="Edit">
 
     </form>

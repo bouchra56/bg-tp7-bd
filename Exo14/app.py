@@ -1,121 +1,126 @@
+# Importation des outils Flask (slide 97)
 from flask import Flask, request, redirect, render_template
 
-#connecteur flask-mySQL (Cours, slides 94 et 98)
+# Step1
+# Importation du connecteur Flask-MySQL (slide 98)
 from flaskext.mysql import MySQL
 
-#creation de l’app web flask (vu dans le slide 97)
+# Creation du serveur web Flask (slide 97)
 app = Flask(__name__)
 
-# creation de l’objet connecteur mySQL(vu dans le slide 99)
+# Step2
+# Instance du connecteur MySQL (slide 99)
 mysql = MySQL()
 
-# parametre de connexion mySQL (vu dans le slide 102)
+# Step4 
+# Configuration  (   slides 101-102)
 app.config['MYSQL_DATABASE_USER'] = 'root'
-app.config['MYSQL_DATABASE_PASSWORD'] = ''
+app.config['MYSQL_DATABASE_PASSWORD'] = 'pass_root'
 app.config['MYSQL_DATABASE_PORT'] = 3306
 app.config['MYSQL_DATABASE_DB'] = 'db_persons'
 app.config['MYSQL_DATABASE_HOST'] = 'localhost'
 
-#initialisation du connecteur avec la configuration flask (vu dans le slide 100).
+# Step3
+# Initialisation du connecteur avec l'application ( slide 100)
 mysql.init_app(app)
 
+# Affiche le formulaire d'ajout (TP7, slide 32)
 @app.route('/formAdd')
 def formAdd():
     return render_template('formAdd.html')
-
+# Affiche le formulaire de mise a jour
 @app.route('/formUpdate')
 def formUpdate():
     return render_template('formUpdate.html')
 
+# Affiche le formulaire de suppression 
 @app.route('/formDelete')
 def formDelete():
     return render_template('formDelete.html')
-
+# Insertion d'une personne, methode POST ( slides 108-110)
 @app.route('/addPerson', methods=['POST'])
-def addPerson():
+def doAddPerson():
 
+# Recuperation des donnees du formulaire ( slide 108)
     nom = request.form['valNom']
     prenom = request.form['valPrenom']
     points = request.form['valPoints']
 
-    #ouverture du connexion vers la base db_persons (vu dans les slides 99-102)
+# Connexion a la base et creation du curseur (slide 103)
     conn = mysql.connect()
 
-    # Creation du curseur(vu dans les slides 106-110
-    cursor = conn.cursor()   
+    cursor = conn.cursor()
     cursor.execute("SELECT MAX(id) FROM person")
-    max_ID = cursor.fetchall()[0][0] or 0
+    max_ID = cursor.fetchall()[0][0]
     new_ID = max_ID + 1
 
-    #on execute une requete SQL(slide 103)
+# Execution de la requete SQL (slide 103)
     cursor.execute(
         "INSERT INTO person VALUES (%s, %s, %s, %s)",
         (new_ID, nom, prenom, points)
     )
-    # commit()  (vu dans les slides 106-110)
-    conn.commit()   
 
+# Validation de la modification dans la base (slide 108)
+    conn.commit()
 
-    #on ferme la connexion (slide 103)
-    cursor.close()  
+# Fermeture du curseur et de la connexion (slide 103)
+    cursor.close()
     conn.close()
+
+# Redirection vers une autre route (slide 108)
     return redirect('/formAdd')
-
-
+# Mise a jour d'une personne, methode POST
 @app.route('/updatePerson', methods=['POST'])
 def doUpdatePerson():
 
+# Recuperation des donnees du formulaire (slide 108)
     id = request.form['valId']
     nom = request.form['valNom']
     prenom = request.form['valPrenom']
     points = request.form['valPoints']
 
-    #ouverture du connexion vers la base db_persons (vu dans les slides 99-102)
+# Connexion a la base et creation du curseur (slide 103)
     conn = mysql.connect()
-
-    # Creation du curseur(vu dans les slides 106-110
     cursor = conn.cursor()
 
-    #on execute une requete SQL(slide 103)
+# Execution de la requete SQL (slide 103)
     cursor.execute(
         "UPDATE person SET nom=%s, prenom=%s, points=%s WHERE id=%s",
         (nom, prenom, points, id)
     )
 
-    # commit()  (vu dans les slides 106-110)
+# Validation de la modification dans la base (slide 108)
     conn.commit()
-
-    #on ferme la connexion (slide 103)
+# Fermeture du curseur et de la connexion (slide 103)
     cursor.close()
     conn.close()
 
+# Redirection vers une autre route (slide 108)
     return redirect('/formUpdate')
 
 
+# Suppression d'une personne, methode POST
 @app.route('/deletePerson', methods=['POST'])
 def deletePerson():
 
+# Recuperation des donnees du formulaire (slide 108)
     id = request.form['valId']
 
-     #ouverture du connexion vers la base db_persons (vu dans les slides 99-102)
+# Connexion a la base et creation du curseur (slide 103)
     conn = mysql.connect()
-
-    # Creation du curseur(vu dans les slides 106-110
     cursor = conn.cursor()
 
-    #on execute une requete SQL(slide 103)
+# Execution de la requete SQL (slide 103)
     cursor.execute("DELETE FROM person WHERE id=%s", (id,))
 
-    # commit()  (vu dans les slides 106-110)
+# Validation de la modification dans la base (slide 108)
     conn.commit()
 
-    #on ferme la connexion (slide 103)
+# Fermeture du curseur et de la connexion (slide 103)
     cursor.close()
     conn.close()
-
+# Redirection vers une autre route (slide 108)
     return redirect('/formDelete')
-
-
-
+# Lancement du serveur sur le port 5000 (cours slide 97et TP7:slide 32)
 if __name__ == '__main__':
     app.run(port=5000, debug=True)

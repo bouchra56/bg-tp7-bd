@@ -3,6 +3,7 @@ body {
     margin: 0;
     padding: 20px;
 }
+/* Conteneur et tableau des personnes */
 #table_container {
     width: 800px;
     max-width: 100%;
@@ -70,6 +71,7 @@ th.col_text {
     width: 120px;
     padding: 5px;
 }
+/* Boutons de la page d'accueil */
 .btn-add {
     background-color: #28a745;
     color: white;
@@ -105,7 +107,7 @@ th.col_text {
     padding: 8px 12px;
     cursor: pointer;
 }
-/* TP6 */
+
 #container_btn form, #form_buttons form { margin: 0; }
 #container_btn .btn-add { padding: 8px 12px; }
 .page_form { display: flex; flex-direction: column; gap: 12px; width: 320px; max-width: 100%; margin: 30px auto; }

@@ -1,34 +1,48 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
 <head>
-    <!-- Template HTML de l’exercice : les noms name doivent correspondre à request.form dans app.py. (TP7, slide 36-38) -->
-    <title>Formulaire</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>document</title>
+    <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
 
-    <!-- Le formulaire transmet les champs à la route Flask avec POST. -->
-    <form action="/updatePerson" method="POST">
+    <div class="boite">
 
-        id:
-        <input type="number" name="Id" id="form_id">
-        <br><br>
+        <!-- Les donnees sont envoyees au serveur avec POST(slides 107-108) -->
+        <form action="/updatePerson" method="POST" id="main_form">
 
-        Nom:
-        <input type="text" name="Nom" id="form_nom">
-        <br><br>
+            <p class="form_group">
+                <label class="form_label">ID:</label>
+                <input type="number" id="form_id" name="valId" class="form_field" required>
+            </p>
 
-        Prénom:
-        <input type="text" name="Prenom" id="form_prenom">
-        <br><br>
+            <p class="form_group">
+                <label class="form_label">Nom:</label>
+                <input type="text" id="form_nom" name="valNom" class="form_field" required>
+            </p>
 
-        Points:
-        <input type="number" name="Points" id="form_points">
-        <br><br>
+            <p class="form_group">
+                <label class="form_label">Prénom:</label>
+                <input type="text" id="form_prenom" name="valPrenom" class="form_field" required>
+            </p>
 
-        <!-- Le clic envoie le formulaire au serveur. -->
-        <input type="submit" value="Edit">
+            <p class="form_group">
+                <label class="form_label">Points:</label>
+                <input type="number" id="form_points" name="valPoints" class="form_field" required>
+            </p>
 
-    </form>
+        </form>
+        <div class="boutons">
+            <input type="submit" form="main_form" class="btn-bleu" value="Modifier">
+            <form action="/" method="GET">
+                <input type="submit" class="btn-bleu" value="Annuler">
+            </form>
+
+        </div>
+
+    </div>
 
 </body>
 </html>
